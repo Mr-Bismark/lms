@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>University LMS — Documentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --canvas: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-2: #F1F5F9;
+  --text: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --primary-soft: #EEF2FF;
+  --accent: #7C3AED;
+  --success: #059669;
+  --success-soft: #ECFDF5;
+  --warning: #D97706;
+  --warning-soft: #FFFBEB;
+  --danger: #DC2626;
+  --danger-soft: #FEF2F2;
+  --border: #E2E8F0;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--canvas);
+  color: var(--text);
+  font-family: 'Manrope', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+h1, h2, h3, h4, .display { font-family: 'Plus Jakarta Sans', 'Manrope', system-ui, sans-serif; }
+code, .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ---------- layout shell, mirrors the app's own AppShell ---------- */
+.shell { display: flex; min-height: 100vh; }
+.sidebar {
+  width: 250px; flex-shrink: 0; border-right: 1px solid var(--border);
+  background: var(--surface); position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  padding: 22px 14px;
+}
+.brand { display: flex; align-items: center; gap: 10px; padding: 0 10px 20px; border-bottom: 1px solid var(--border); margin-bottom: 14px; }
+.brand .mark {
+  width: 32px; height: 32px; border-radius: 9px; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+  display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 14px;
+}
+.brand .name { font-weight: 700; font-size: 14px; letter-spacing: -0.01em; }
+.brand .sub { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+.navgroup { margin-bottom: 4px; }
+.navgroup-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); padding: 14px 10px 6px; }
+.navlink { display: block; padding: 7px 10px; border-radius: 8px; font-size: 13px; color: var(--text-secondary); }
+.navlink:hover { background: var(--surface-2); text-decoration: none; color: var(--text); }
+.navlink.active { background: var(--primary); color: #fff; }
+
+.main { flex: 1; min-width: 0; }
+.container { max-width: 900px; margin: 0 auto; padding: 56px 40px 100px; }
+
+/* ---------- hero ---------- */
+.hero {
+  background:
+    radial-gradient(circle at 15% 10%, rgba(124,58,237,0.14), transparent 42%),
+    radial-gradient(circle at 85% 0%, rgba(79,70,229,0.16), transparent 46%),
+    var(--canvas);
+  border-bottom: 1px solid var(--border);
+  padding: 72px 40px 56px;
+}
+.hero-inner { max-width: 900px; margin: 0 auto; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700;
+  color: var(--primary); background: var(--primary-soft); border-radius: 999px; padding: 5px 12px; margin-bottom: 18px;
+}
+.hero h1 { font-size: 42px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.08; }
+.hero .gradient-text {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero p.lede { font-size: 17px; color: var(--text-secondary); max-width: 620px; margin-top: 16px; line-height: 1.6; }
+.hero-meta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
+.pill {
+  font-size: 12.5px; font-weight: 600; padding: 6px 13px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--border); color: var(--text-secondary);
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.dot { width: 6px; height: 6px; border-radius: 999px; background: var(--success); }
+
+/* ---------- section chrome ---------- */
+section { margin-top: 64px; scroll-margin-top: 30px; }
+section:first-of-type { margin-top: 44px; }
+.section-eyebrow { font-size: 12px; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
+section h2 { font-size: 27px; font-weight: 800; letter-spacing: -0.02em; }
+section > p.section-intro { color: var(--text-secondary); margin-top: 10px; max-width: 680px; line-height: 1.7; }
+h3.sub { font-size: 17px; font-weight: 700; margin-top: 34px; margin-bottom: 12px; letter-spacing: -0.01em; }
+p, li { color: var(--text-secondary); }
+strong { color: var(--text); font-weight: 600; }
+
+/* ---------- cards / components (mirrors app Card + badges) ---------- */
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+  padding: 20px; margin-top: 14px;
+}
+.card + .card { margin-top: 12px; }
+.grid2 { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 16px; }
+.grid2 > * { flex: 1 1 calc(50% - 7px); min-width: 260px; margin-top: 0 !important; }
+.grid3 { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 16px; }
+.grid3 > * { flex: 1 1 calc(33.333% - 10px); min-width: 220px; margin-top: 0 !important; }
+
+.badge { display: inline-flex; align-items: center; font-size: 11.5px; font-weight: 700; border-radius: 999px; padding: 3px 10px; }
+.badge.admin { background: var(--danger-soft); color: var(--danger); }
+.badge.librarian { background: var(--primary-soft); color: var(--primary); }
+.badge.patron { background: var(--success-soft); color: var(--success); }
+.badge.warn { background: var(--warning-soft); color: var(--warning); }
+.badge.neutral { background: var(--surface-2); color: var(--text-muted); }
+
+.btn-demo { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; padding: 7px 14px; border-radius: 9px; }
+.btn-demo.primary { background: var(--primary); color: #fff; }
+.btn-demo.ghost { background: var(--surface-2); color: var(--text-muted); }
+.btn-demo.success { background: var(--success); color: #fff; }
+.btn-demo.danger-soft { background: var(--danger-soft); color: var(--danger); }
+
+/* ---------- color swatches ---------- */
+.swatch-grid { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+.swatch { flex: 1 1 calc(25% - 9px); min-width: 140px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+.swatch-color { height: 56px; }
+.swatch-label { background: var(--surface); padding: 9px 11px; }
+.swatch-name { font-size: 12px; font-weight: 700; }
+.swatch-hex { font-size: 11px; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; margin-top: 1px; }
+
+/* ---------- tables ---------- */
+table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 13.5px; }
+th { text-align: left; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); font-weight: 700; padding: 9px 12px; background: var(--surface-2); }
+th:first-child { border-radius: 8px 0 0 8px; } th:last-child { border-radius: 0 8px 8px 0; }
+td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+tr:last-child td { border-bottom: none; }
+td.mono, code { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; background: var(--surface-2); padding: 1px 6px; border-radius: 5px; color: var(--accent); }
+
+/* ---------- flow steps ---------- */
+.flow { display: flex; align-items: stretch; gap: 0; margin-top: 20px; flex-wrap: wrap; }
+.flow-step { flex: 1; min-width: 150px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; position: relative; }
+.flow-arrow { display: flex; align-items: center; justify-content: center; width: 34px; color: var(--text-muted); font-size: 18px; flex-shrink: 0; }
+@media (max-width: 720px) { .flow { flex-direction: column; } .flow-arrow { transform: rotate(90deg); align-self: center; } }
+.flow-step .num { width: 22px; height: 22px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; }
+.flow-step .title { font-weight: 700; font-size: 13.5px; }
+.flow-step .desc { font-size: 12.5px; color: var(--text-muted); margin-top: 4px; line-height: 1.5; }
+
+/* ---------- callouts ---------- */
+.callout { border-radius: 12px; padding: 14px 16px; margin-top: 16px; font-size: 13.5px; line-height: 1.6; border: 1px solid; }
+.callout.info { background: var(--primary-soft); border-color: transparent; color: var(--text); }
+.callout.warn { background: var(--warning-soft); border-color: transparent; color: var(--text); }
+.callout.note { background: var(--surface-2); border-color: var(--border); color: var(--text-secondary); }
+.callout strong { color: inherit; }
+
+.divider { height: 1px; background: var(--border); margin: 56px 0 0; }
+footer { max-width: 900px; margin: 0 auto; padding: 40px; color: var(--text-muted); font-size: 12.5px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+ul.tick { list-style: none; margin-top: 10px; }
+ul.tick li { position: relative; padding-left: 20px; margin-top: 7px; font-size: 13.5px; }
+ul.tick li::before { content: '✓'; position: absolute; left: 0; color: var(--success); font-weight: 700; font-size: 12px; }
+
+.avatar-demo { width: 34px; height: 34px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:12px; flex-shrink:0; }
+
+@media print {
+  .sidebar { display: none; }
+  .hero { break-inside: avoid; }
+  section { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <nav class="sidebar">
+    <div class="brand">
+      <div class="mark">U</div>
+      <div>
+        <div class="name">University LMS</div>
+        <div class="sub">Documentation · v3.1</div>
+      </div>
+    </div>
+
+    <div class="navgroup">
+      <div class="navgroup-label">Start here</div>
+      <a class="navlink" href="#overview">Overview</a>
+      <a class="navlink" href="#design-system">Design system</a>
+    </div>
+    <div class="navgroup">
+      <div class="navgroup-label">Technical</div>
+      <a class="navlink" href="#architecture">Architecture</a>
+      <a class="navlink" href="#data-model">Data model</a>
+      <a class="navlink" href="#security">Security &amp; roles</a>
+      <a class="navlink" href="#workflows">Key workflows</a>
+    </div>
+    <div class="navgroup">
+      <div class="navgroup-label">Usage</div>
+      <a class="navlink" href="#admin-guide">Admin features</a>
+      <a class="navlink" href="#librarian-guide">Librarian features</a>
+      <a class="navlink" href="#patron-guide">Patron features</a>
+    </div>
+    <div class="navgroup">
+      <div class="navgroup-label">Operations</div>
+      <a class="navlink" href="#deployment">Deployment</a>
+      <a class="navlink" href="#decisions">Design decisions</a>
+    </div>
+  </nav>
+
+  <div class="main">
+    <div class="hero">
+      <div class="hero-inner">
+        <span class="eyebrow">● Project documentation</span>
+        <h1>University LMS<br><span class="gradient-text">Design, architecture &amp; usage guide</span></h1>
+        <p class="lede">A role-based library management system for issuing, tracking, and returning books —
+        built with React, TypeScript, and Supabase. This document covers how it looks, how it's built,
+        and how each role uses it, end to end.</p>
+        <div class="hero-meta">
+          <span class="pill"><span class="dot"></span> Version 3.1</span>
+          <span class="pill">React 19 · TypeScript · Vite</span>
+          <span class="pill">Supabase · PostgreSQL · RLS</span>
+          <span class="pill">Tailwind CSS 4</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+
+      <!-- ============ OVERVIEW ============ -->
+      <section id="overview">
+        <div class="section-eyebrow">01 — Start here</div>
+        <h2>Overview</h2>
+        <p class="section-intro">University LMS digitizes the day-to-day operations of a university library:
+        cataloging, circulation, loan requests, fines, and reporting — inside one role-aware web app.
+        There's no public sign-up; every account is provisioned by an admin, and what a person can see or
+        do is enforced twice — once in the interface, and again at the database level.</p>
+
+        <div class="grid3">
+          <div class="card">
+            <span class="badge admin">Admin</span>
+            <p style="margin-top:10px; font-size:13.5px;">Provisions accounts, sets library-wide policies,
+            manages user accounts, and has full visibility into system activity.</p>
+          </div>
+          <div class="card">
+            <span class="badge librarian">Librarian</span>
+            <p style="margin-top:10px; font-size:13.5px;">Runs the catalog and the circulation desk — issues
+            and returns books, approves or rejects loan requests, manages physical copies.</p>
+          </div>
+          <div class="card">
+            <span class="badge patron">Patron</span>
+            <p style="margin-top:10px; font-size:13.5px;">Browses the catalog, requests loans, tracks due
+            dates and renewals, and views their own fines.</p>
+          </div>
+        </div>
+
+        <div class="callout info"><strong>Live deployment:</strong> university-lms deployed via Netlify, backed
+        by a Supabase project (Postgres + Auth + Storage + Edge Functions). No custom backend server is
+        hosted or maintained — Supabase is the entire backend.</div>
+      </section>
+
+      <!-- ============ DESIGN SYSTEM ============ -->
+      <section id="design-system">
+        <div class="section-eyebrow">02 — Start here</div>
+        <h2>Design system</h2>
+        <p class="section-intro">Every screen in the app — and this document — pulls from the same small
+        token set below. Consistency comes from reusing these values everywhere, never eyeballing a new
+        color or spacing value per screen.</p>
+
+        <h3 class="sub">Color palette</h3>
+        <div class="swatch-grid">
+          <div class="swatch"><div class="swatch-color" style="background:#4F46E5"></div><div class="swatch-label"><div class="swatch-name">Primary</div><div class="swatch-hex">#4F46E5</div></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#7C3AED"></div><div class="swatch-label"><div class="swatch-name">Accent</div><div class="swatch-hex">#7C3AED</div></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#059669"></div><div class="swatch-label"><div class="swatch-name">Success</div><div class="swatch-hex">#059669</div></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#D97706"></div><div class="swatch-label"><div class="swatch-name">Warning</div><div class="swatch-hex">#D97706</div></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#DC2626"></div><div class="swatch-label"><div class="swatch-name">Danger</div><div class="swatch-hex">#DC2626</div></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#0F172A"></div><div class="swatch-label"><div class="swatch-name">Text</div><div class="swatch-hex">#0F172A</div></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#F1F5F9"></div><div class="swatch-label"><div class="swatch-name">Surface 2</div><div class="swatch-hex">#F1F5F9</div></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#E2E8F0"></div><div class="swatch-label"><div class="swatch-name">Border</div><div class="swatch-hex">#E2E8F0</div></div></div>
+        </div>
+        <p style="font-size:12.5px; color:var(--text-muted); margin-top:10px;">Every semantic color (success/warning/danger) also has a "soft" tint (e.g. <code>--success-soft #ECFDF5</code>) used as a badge/banner background so the full-strength color stays reserved for text and icons. Dark mode remaps every one of these variables — never a separate dark stylesheet.</p>
+
+        <h3 class="sub">Typography</h3>
+        <div class="grid2">
+          <div class="card">
+            <div class="swatch-name" style="font-family:'Plus Jakarta Sans'; font-size:20px; font-weight:800;">Plus Jakarta Sans</div>
+            <p style="font-size:12.5px; margin-top:6px;">Display face — headings, brand mark, KPI numbers. Weights 400–800.</p>
+          </div>
+          <div class="card">
+            <div class="swatch-name" style="font-family:'Manrope'; font-size:20px; font-weight:700;">Manrope</div>
+            <p style="font-size:12.5px; margin-top:6px;">Body face — everything else: paragraphs, labels, table cells. Weights 400–700.</p>
+          </div>
+        </div>
+
+        <h3 class="sub">Core components</h3>
+        <div class="card">
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+            <button class="btn-demo primary">Request Loan</button>
+            <button class="btn-demo success">Approve</button>
+            <button class="btn-demo danger-soft">Reject</button>
+            <button class="btn-demo ghost">Cancel</button>
+            <span class="badge admin">Admin</span>
+            <span class="badge librarian">Librarian</span>
+            <span class="badge patron">Patron</span>
+            <span class="badge warn">Pending</span>
+            <div class="avatar-demo">JD</div>
+          </div>
+          <p style="font-size:12px; color:var(--text-muted); margin-top:12px;">Buttons: 9px radius, semibold 12.5px labels. Cards: 14px radius, 1px border, no shadow at rest — a subtle lift + shadow on hover signals interactivity. Badges: full-pill radius, soft-tint background matching the semantic color.</p>
+        </div>
+      </section>
+
+      <!-- ============ ARCHITECTURE ============ -->
+      <section id="architecture">
+        <div class="section-eyebrow">03 — Technical</div>
+        <h2>System architecture</h2>
+        <p class="section-intro">A client-heavy architecture with no custom server: the React app talks
+        directly to Supabase for everything — auth, data, storage, and the few operations that need
+        elevated privilege.</p>
+
+        <div class="flow">
+          <div class="flow-step">
+            <div class="num">1</div>
+            <div class="title">React SPA</div>
+            <div class="desc">Vite build, static files served from Netlify. All routing and rendering is client-side.</div>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">
+            <div class="num">2</div>
+            <div class="title">Supabase Auth</div>
+            <div class="desc">JWT session management. The signed-in user's role is read from their profile to drive access control.</div>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">
+            <div class="num">3</div>
+            <div class="title">Postgres + RLS</div>
+            <div class="desc">Every table has row-level security — the database enforces who can read/write what, not just the UI.</div>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step">
+            <div class="num">4</div>
+            <div class="title">Edge Functions</div>
+            <div class="desc">Service-role-only operations (creating/deleting auth users) run here, never on the client.</div>
+          </div>
+        </div>
+
+        <h3 class="sub">Technology stack</h3>
+        <table>
+          <tr><th>Layer</th><th>Technology</th><th>Why</th></tr>
+          <tr><td>UI framework</td><td class="mono">React 19</td><td>Component-based SPA with role-driven routing</td></tr>
+          <tr><td>Language</td><td class="mono">TypeScript</td><td>Shared types between components and Supabase queries</td></tr>
+          <tr><td>Build tool</td><td class="mono">Vite</td><td>Fast dev server, optimized production bundle</td></tr>
+          <tr><td>Styling</td><td class="mono">Tailwind CSS 4</td><td>Utility classes over the CSS custom-property theme above</td></tr>
+          <tr><td>Charts</td><td class="mono">Recharts</td><td>Analytics dashboards</td></tr>
+          <tr><td>Backend</td><td class="mono">Supabase (Postgres)</td><td>Auth, database, storage, edge functions — no separate server</td></tr>
+          <tr><td>Hosting</td><td class="mono">Netlify</td><td>Static frontend hosting + CI deploys</td></tr>
+        </table>
+      </section>
+
+      <!-- ============ DATA MODEL ============ -->
+      <section id="data-model">
+        <div class="section-eyebrow">03 — Technical</div>
+        <h2>Data model</h2>
+        <p class="section-intro">Seven core tables. Every foreign key that matters for access control is
+        enforced by a row-level security policy, listed in the next section.</p>
+
+        <table>
+          <tr><th>Table</th><th>Purpose</th><th>Notable columns</th></tr>
+          <tr><td class="mono">profiles</td><td>One row per account, 1:1 with Supabase Auth</td><td class="mono">role, status, avatar_url</td></tr>
+          <tr><td class="mono">book_titles</td><td>Catalog entry for a book (not a physical copy)</td><td class="mono">discontinued</td></tr>
+          <tr><td class="mono">book_copies</td><td>One physical, barcoded item per row</td><td class="mono">barcode, status, condition</td></tr>
+          <tr><td class="mono">loans</td><td>A copy checked out to a patron</td><td class="mono">due_at, returned_at, fine_amount</td></tr>
+          <tr><td class="mono">reservations</td><td>A patron's loan request, before it's approved</td><td class="mono">status, loan_id</td></tr>
+          <tr><td class="mono">notifications</td><td>In-app return reminders</td><td class="mono">recipient_id, read_at</td></tr>
+          <tr><td class="mono">circulation_events</td><td>Append-only audit log of every action</td><td class="mono">event_type, actor_id, metadata</td></tr>
+          <tr><td class="mono">library_policies</td><td>Key/value system settings (loan period, fines, maintenance mode…)</td><td class="mono">key, value <span style="color:var(--text-muted)">(jsonb)</span></td></tr>
+        </table>
+
+        <h3 class="sub">Book status states</h3>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
+          <span class="badge patron">available</span>
+          <span class="badge librarian">checked_out</span>
+          <span class="badge warn">reserved</span>
+          <span class="badge admin">lost</span>
+          <span class="badge neutral">withdrawn</span>
+        </div>
+
+        <h3 class="sub">Loan request status states</h3>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;">
+          <span class="badge warn">pending</span>
+          <span class="badge patron">fulfilled (approved)</span>
+          <span class="badge admin">rejected</span>
+          <span class="badge neutral">cancelled</span>
+          <span class="badge neutral">expired</span>
+        </div>
+      </section>
+
+      <!-- ============ SECURITY ============ -->
+      <section id="security">
+        <div class="section-eyebrow">03 — Technical</div>
+        <h2>Security &amp; role access</h2>
+        <p class="section-intro">Access control exists at two layers: routes are gated in the React app for
+        a smooth experience, and the identical rule is re-enforced by Postgres row-level security so the
+        rule holds even if someone bypasses the UI entirely.</p>
+
+        <table>
+          <tr><th>Action</th><th>Admin</th><th>Librarian</th><th>Patron</th></tr>
+          <tr><td>View own loans / fines</td><td>—</td><td>—</td><td>✓</td></tr>
+          <tr><td>View all users' loans / fines</td><td>✓</td><td>✓</td><td>—</td></tr>
+          <tr><td>Manage catalog &amp; copies</td><td>—</td><td>✓</td><td>—</td></tr>
+          <tr><td>Checkout / return books</td><td>—</td><td>✓</td><td>—</td></tr>
+          <tr><td>Request a loan</td><td>—</td><td>—</td><td>✓</td></tr>
+          <tr><td>Approve / reject a loan request</td><td>—</td><td>✓</td><td>—</td></tr>
+          <tr><td>Cancel own pending request</td><td>—</td><td>—</td><td>✓</td></tr>
+          <tr><td>Invite / suspend / delete users</td><td>✓</td><td>—</td><td>—</td></tr>
+          <tr><td>Edit circulation policies</td><td>✓</td><td>—</td><td>—</td></tr>
+          <tr><td>Toggle maintenance mode</td><td>✓</td><td>—</td><td>—</td></tr>
+        </table>
+
+        <h3 class="sub">Activity feed visibility</h3>
+        <p style="font-size:13.5px;">The <code>circulation_events</code> audit log is scoped by role at the
+        database level, not just hidden in the interface:</p>
+        <div class="grid2">
+          <div class="card">
+            <span class="badge admin">Admin</span>
+            <p style="margin-top:8px; font-size:13px;">Sees every event system-wide, including user
+            provisioning, suspension, and deletion.</p>
+          </div>
+          <div class="card">
+            <span class="badge librarian">Librarian</span>
+            <p style="margin-top:8px; font-size:13px;">Sees only operational events — checkouts, returns,
+            approvals/rejections, copy and title changes, reminders sent. User-management events never
+            reach a librarian's session, enforced by an allow-list in the RLS policy itself.</p>
+          </div>
+        </div>
+
+        <div class="callout warn"><strong>Design note:</strong> password reset is intentionally email-based
+        (Supabase Auth's standard recovery flow), not tied to "the device used to register" — there's no
+        secure way to identify a registering device later, since browser storage clears and devices get
+        replaced or shared. See <a href="#decisions">Design decisions</a>.</div>
+      </section>
+
+      <!-- ============ WORKFLOWS ============ -->
+      <section id="workflows">
+        <div class="section-eyebrow">03 — Technical</div>
+        <h2>Key workflows</h2>
+
+        <h3 class="sub">Requesting &amp; issuing a loan</h3>
+        <div class="flow">
+          <div class="flow-step"><div class="num">1</div><div class="title">Patron requests</div><div class="desc">Clicks Request Loan in the Catalog. Server checks availability + their per-title limit before creating the request.</div></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step"><div class="num">2</div><div class="title">Librarian reviews</div><div class="desc">Request appears in the Circulation Desk's Loan Requests list, searchable by title or patron.</div></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step"><div class="num">3</div><div class="title">Approve or reject</div><div class="desc">Approve assigns a specific copy's barcode and creates the loan. Reject closes the request with no copy touched.</div></div>
+          <div class="flow-arrow">→</div>
+          <div class="flow-step"><div class="num">4</div><div class="title">Active loan</div><div class="desc">Shows in the patron's My Loans and the librarian's Active Loans, with a due date and renew/reminder options.</div></div>
+        </div>
+
+        <h3 class="sub">Removing a book title</h3>
+        <p style="font-size:13.5px;">Deleting a title checks its loan history first, so removal never breaks
+        historical fine or loan records:</p>
+        <div class="grid2">
+          <div class="card">
+            <span class="badge patron">Never loaned</span>
+            <p style="margin-top:8px; font-size:13px;">Deleted permanently — title and its copies are removed outright.</p>
+          </div>
+          <div class="card">
+            <span class="badge warn">Has loan history</span>
+            <p style="margin-top:8px; font-size:13px;">"Discontinued" instead — hidden from the patron catalog, remaining copies withdrawn, but every past loan/fine record stays intact.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="divider"></div>
+
+      <!-- ============ USAGE: ADMIN ============ -->
+      <section id="admin-guide">
+        <div class="section-eyebrow">04 — Usage</div>
+        <h2><span class="badge admin" style="vertical-align:middle;">Admin</span> &nbsp;Feature reference</h2>
+        <p class="section-intro">The full step-by-step version of this lives inside the app itself
+        (User Guide in the sidebar, tailored per role) — this is the condensed reference.</p>
+
+        <div class="card">
+          <div class="title" style="font-weight:700; font-size:14px;">Provisioning Center</div>
+          <ul class="tick">
+            <li>Create one account at a time, or import many via CSV (validates duplicate emails/IDs first)</li>
+            <li>No email is sent — you get a one-time link to copy and hand to the person directly</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="title" style="font-weight:700; font-size:14px;">User Directory</div>
+          <ul class="tick">
+            <li>Search, filter by role, change roles inline</li>
+            <li>Click a row to open full detail: fines + loan history for patrons, staff activity for librarians/admins</li>
+            <li>Generate a reset link, suspend/reactivate, or delete an account — each with a confirmation step</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="title" style="font-weight:700; font-size:14px;">Settings</div>
+          <ul class="tick">
+            <li>Maintenance mode toggle — blocks non-admins app-wide until switched off</li>
+            <li>Loan period, max active loans, max copies of one title per patron, fine-per-day</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ USAGE: LIBRARIAN ============ -->
+      <section id="librarian-guide">
+        <div class="section-eyebrow">04 — Usage</div>
+        <h2><span class="badge librarian" style="vertical-align:middle;">Librarian</span> &nbsp;Feature reference</h2>
+
+        <div class="card">
+          <div class="title" style="font-weight:700; font-size:14px;">Circulation Desk</div>
+          <ul class="tick">
+            <li>Checkout/Return by barcode, with patron search-as-you-type</li>
+            <li>Approve (assign a barcode) or Reject loan requests — searchable, tabbed by status</li>
+            <li>Active Loans list with a one-click return reminder per loan</li>
+            <li>Recent Activity — scoped to operational events only, expandable for full detail</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="title" style="font-weight:700; font-size:14px;">Inventory</div>
+          <ul class="tick">
+            <li>Add a title (title, author, ISBN, category, description)</li>
+            <li>Click any title to bulk-add copies by barcode, withdraw a damaged/lost copy, or delete/discontinue the whole title</li>
+            <li>Zero-availability titles show a greyed-out cover; description stays visible</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ USAGE: PATRON ============ -->
+      <section id="patron-guide">
+        <div class="section-eyebrow">04 — Usage</div>
+        <h2><span class="badge patron" style="vertical-align:middle;">Patron</span> &nbsp;Feature reference</h2>
+
+        <div class="card">
+          <div class="title" style="font-weight:700; font-size:14px;">Catalog</div>
+          <ul class="tick">
+            <li>Grid or table view (remembered between visits), search by title/author</li>
+            <li>Request Loan — disabled with a reason when unavailable or at your per-title limit</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="title" style="font-weight:700; font-size:14px;">My Loans</div>
+          <ul class="tick">
+            <li><strong>Pending</strong> — cancel a request any time before it's decided</li>
+            <li><strong>Active</strong> — due dates, renewal, any accrued fine</li>
+            <li><strong>History</strong> — everything closed out, newest first</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="title" style="font-weight:700; font-size:14px;">Fines</div>
+          <ul class="tick">
+            <li>Total shown in green when nothing is owed, red only once a real unpaid fine exists</li>
+          </ul>
+        </div>
+      </section>
+
+      <div class="divider"></div>
+
+      <!-- ============ DEPLOYMENT ============ -->
+      <section id="deployment">
+        <div class="section-eyebrow">05 — Operations</div>
+        <h2>Deployment</h2>
+        <p class="section-intro">Five idempotent SQL migrations, one edge function, and a static frontend
+        build — no server to provision.</p>
+        <ol style="margin-top: 14px; padding-left: 20px; font-size: 13.5px; color: var(--text-secondary);">
+          <li style="margin-top:6px;">Run <code>0001</code> → <code>0005</code> migrations in the Supabase SQL Editor, in order.</li>
+          <li style="margin-top:6px;">Deploy the edge function: <code>supabase functions deploy admin-invite</code></li>
+          <li style="margin-top:6px;">Turn off public self-signup in Supabase Auth settings.</li>
+          <li style="margin-top:6px;"><code>npm run build</code> and deploy the <code>dist/</code> folder (Netlify or any static host).</li>
+        </ol>
+        <div class="callout note">Full data reset for a clean demo/grading environment: <code>supabase/RESET_ALL_DATA.sql</code> — run manually in the SQL Editor, keeps one admin login, wipes everything else.</div>
+      </section>
+
+      <!-- ============ DECISIONS ============ -->
+      <section id="decisions">
+        <div class="section-eyebrow">05 — Operations</div>
+        <h2>Notable design decisions</h2>
+        <div class="card">
+          <strong>Email-based password reset, not device-based.</strong>
+          <p style="font-size:13px; margin-top:4px;">There's no secure way to identify "the device that registered" later — browsers get cleared, devices get replaced or shared. Standard email recovery is used instead, plus an admin-generated copy-link option that sidesteps Supabase's email rate limit entirely.</p>
+        </div>
+        <div class="card">
+          <strong>Soft-delete for books with loan history.</strong>
+          <p style="font-size:13px; margin-top:4px;">A title is only hard-deleted if it's never been loaned. Otherwise it's "discontinued" — this is what keeps historical fine and loan records intact and correct.</p>
+        </div>
+        <div class="card">
+          <strong>No public self-registration.</strong>
+          <p style="font-size:13px; margin-top:4px;">Every account is provisioned by an admin, by design — this is a university-managed system, not an open platform.</p>
+        </div>
+      </section>
+
+    </div>
+
+    <footer>
+      <span>University LMS — Documentation v3.1</span>
+      <span>Built with React, Supabase &amp; PostgreSQL</span>
+    </footer>
+  </div>
+</div>
+
+<script>
+  const links = document.querySelectorAll('.navlink');
+  const sections = [...links].map(l => document.querySelector(l.getAttribute('href')));
+  window.addEventListener('scroll', () => {
+    let current = sections[0];
+    for (const s of sections) { if (s && s.getBoundingClientRect().top < 140) current = s; }
+    links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + (current && current.id)));
+  }, { passive: true });
+</script>
+</body>
+</html>
